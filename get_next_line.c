@@ -24,6 +24,9 @@ char	*get_next_line(int fd)
 	while (1)
 	{
 		bytes = read(fd, buffer, BUFFER_SIZE);
+		if (bytes <= 0)
+			break ;
+		buffer[bytes] = '\0';
 		line = ft_strjoin(line, buffer);
 		if (!line)
 			return (NULL);
