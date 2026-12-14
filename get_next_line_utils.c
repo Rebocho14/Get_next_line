@@ -74,7 +74,7 @@ int clean(char *buffer)
 			buffer[j] = buffer[i];
 			j++;
 		}
-		if (buffer[i] == '\n')
+		if(buffer[i] == '\n')
 			newline = 1;
 		buffer[i] = 0;
 		i++;

@@ -6,7 +6,7 @@
 /*   By: panibal <panibal@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 17:13:02 by panibal           #+#    #+#             */
-/*   Updated: 2026/12/10 13:26:29 by panibal          ###   ########.fr       */
+/*   Updated: 2026/12/10 14:01:28 by panibal          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,7 +15,7 @@
 char	*get_next_line(int fd)
 {
 	int		bytes;
-	static char	*buffer;
+	static char	buffer[BUFFER_SIZE + 1];
 	char	*line;
 	
 	if (fd < 0 || BUFFER_SIZE <= 0)
@@ -23,20 +23,25 @@ char	*get_next_line(int fd)
 	line = NULL;
 	while (1)
 	{
-		if (!buffer)
-			buffer = malloc(BUFFER_SIZE + 1);
-		if (!buffer)
-			return (NULL);
 		bytes = read(fd, buffer, BUFFER_SIZE);
 		line = ft_strjoin(line, buffer);
 		if (!line)
 			return (NULL);
-		if (ft_strlen(buffer) < BUFFER_SIZE)
+		if (ft_strlen(buffer) < BUFFER_SIZE || ft_strlen(buffer) == 0)
+			break ;
+		if (clean(buffer) == 1)
 			break ;
 	}
 	return (line);
 }
-int main()
-{
-	int fd = open 
-}
+//int main()
+//{
+//	int fd = open("test.txt", O_RDONLY);
+//	char *line = get_next_line(fd);
+//	while (line != NULL)
+//	{
+//		printf("%s\n", line);
+//		free(line)
+//	}
+//	close (fd);
+//}
