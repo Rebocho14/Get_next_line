@@ -6,7 +6,7 @@
 /*   By: panibal <panibal@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 17:12:50 by panibal           #+#    #+#             */
-/*   Updated: 2026/12/03 15:10:27 by panibal          ###   ########.fr       */
+/*   Updated: 2026/12/14 14:09:54 by panibal          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,33 +51,39 @@ char	*ft_strjoin(char *s1, char *s2)
 	len2 = ft_strlen(s2);
 	new = (char *)malloc(len1 + len2 + 1);
 	if (!new)
-		return (NULL);
+		{
+			free(s1);
+			return (NULL);
+		}
 	ft_memcpy(new, s1, len1);
 	ft_memcpy(new + len1, s2, len2);
 	new[len1 + len2] = '\0';
 	free(s1);
 	return (new);
 }
-int clean(char *buffer)
+int	clean(char *buffer)
 {
-	int newline;
-	int i;
-	int j;
+	int	i;
+	int	j;
+	int	newline;
 
-	newline = 0;
 	i = 0;
+	while (buffer[i] && buffer[i] != '\n')
+		i++;
+	newline = (buffer[i] == '\n');
+	if (newline)
+		i++;
 	j = 0;
 	while (buffer[i])
 	{
-		if (newline == 0)
-		{
-			buffer[j] = buffer[i];
-			j++;
-		}
-		if(buffer[i] == '\n')
-			newline = 1;
-		buffer[i] = 0;
+		buffer[j] = buffer[i];
+		j++;
 		i++;
+	}
+	while (j < i)
+	{
+		buffer[j] = '\0';
+		j++;
 	}
 	return (newline);
 }

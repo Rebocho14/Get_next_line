@@ -3,48 +3,45 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: panibal <panibal@student.42.fr>            +#+  +:+       +#+        */
+/*   By: panibal <panibal@student.42lisboa.com>     +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 17:13:02 by panibal           #+#    #+#             */
-/*   Updated: 2026/12/10 14:01:28 by panibal          ###   ########.fr       */
+/*   Updated: 2026/12/14 15:22:39 by panibal          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "get_next_line.h"
 
+static char	*abort_read(char *line, char *buffer)
+{
+	free(line);
+	buffer[0] = '\0';
+	return (NULL);
+}
 char	*get_next_line(int fd)
 {
-	int		bytes;
 	static char	buffer[BUFFER_SIZE + 1];
-	char	*line;
-	
+	char		*line;
+	int			bytes;
+
 	if (fd < 0 || BUFFER_SIZE <= 0)
 		return (NULL);
 	line = NULL;
 	while (1)
 	{
+		if (buffer[0])
+		{
+			line = ft_strjoin(line, buffer);
+			if (!line)
+				return (NULL);
+			if (clean(buffer))
+				return (line);
+		}
 		bytes = read(fd, buffer, BUFFER_SIZE);
-		if (bytes <= 0)
-			break ;
+		if (bytes < 0)
+			return (abort_read(line, buffer));
+		if (bytes == 0)
+			return (line);
 		buffer[bytes] = '\0';
-		line = ft_strjoin(line, buffer);
-		if (!line)
-			return (NULL);
-		if (ft_strlen(buffer) < BUFFER_SIZE || ft_strlen(buffer) == 0)
-			break ;
-		if (clean(buffer) == 1)
-			break ;
 	}
-	return (line);
 }
-//int main()
-//{
-//	int fd = open("test.txt", O_RDONLY);
-//	char *line = get_next_line(fd);
-//	while (line != NULL)
-//	{
-//		printf("%s\n", line);
-//		free(line)
-//	}
-//	close (fd);
-//}
