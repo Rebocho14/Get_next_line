@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   get_next_line_utils.c                              :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: panibal <panibal@student.42lisboa.com>     +#+  +:+       +#+        */
+/*   By: panibal <panibal@student.42.fr>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/01 17:12:50 by panibal           #+#    #+#             */
-/*   Updated: 2026/12/14 14:09:54 by panibal          ###   ########.fr       */
+/*   Updated: 2026/12/15 09:26:19 by panibal          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,4 +86,10 @@ int	clean(char *buffer)
 		j++;
 	}
 	return (newline);
+}
+char	*end_read(char *line, char *buffer)
+{
+	free(line);
+	buffer[0] = '\0';
+	return (NULL);
 }
